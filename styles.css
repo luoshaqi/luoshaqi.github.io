@@ -119,6 +119,21 @@ a:hover { text-decoration: underline; }
   padding: 64px 0 48px;
 }
 
+.opening-film {
+  display: block;
+  align-self: center;
+  width: 100vw;
+  height: auto;
+  aspect-ratio: 2400 / 506;
+  margin-top: 16px;
+  background: #000;
+  object-fit: contain;
+}
+
+.opening-film + .hero {
+  padding-top: clamp(20px, 3vw, 40px);
+}
+
 .hero-panel {
   margin: 0 -10px;
   padding: 18px 18px 16px;

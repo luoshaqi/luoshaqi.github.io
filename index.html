@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20260712" />
+  <link rel="stylesheet" href="styles.css?v=20261203" />
 </head>
 <body>
   <!-- Remove class site-header--no-hero-bg to show header panorama again -->
@@ -28,6 +28,12 @@
           <a href="#contact">Contact</a>
         </nav>
       </div>
+
+      <video id="opening-film" class="opening-film" width="2400" height="506" muted loop playsinline controls preload="none"
+             poster="assets/openday-real.webp" aria-label="BAAI OpenDay REAL opening animation">
+        <source src="assets/openday-real.mp4" type="video/mp4" />
+        <a href="assets/openday-real.mp4">Watch the BAAI OpenDay REAL opening animation</a>
+      </video>
 
       <section id="home" class="hero" aria-label="Homepage hero">
         <div class="hero-panel">
@@ -64,6 +70,18 @@
       <div class="container">
         <h2>News</h2>
         <ul class="timeline">
+          <li>
+            <span class="time">12 / 2026</span>
+            <span class="event">Shared the <a href="#thor2">Thor2</a> project page and hardware experiments on force-aware humanoid control.</span>
+          </li>
+          <li>
+            <span class="time">12 / 2026</span>
+            <span class="event">Shared <a href="#motion2force">motion2force</a>, a method for training humanoids to push, pull and carry different loads from motion demonstrations.</span>
+          </li>
+          <li>
+            <span class="time">10 / 2026</span>
+            <span class="event">Released <a href="#human2dex">Human2Dex</a> on arXiv. Two dexterous robot hands learn six manipulation tasks from the same human demonstrations.</span>
+          </li>
           <li>
             <span class="time">07 / 2026</span>
             <span class="event">Released ThorArena on arXiv, a force-aware benchmark for humanoid physical interaction using synchronized human motion-force demonstrations.</span>
@@ -332,6 +350,76 @@
       <div class="container">
         <h2>Selected Works</h2>
         <div class="pub-list">
+          <article class="pub" id="thor2">
+            <a class="pub-media pub-media-video" href="https://baai-aether.github.io/Thor2/" target="_blank" rel="noopener" aria-label="Thor2 project page">
+              <video class="pub-video" autoplay muted loop playsinline preload="metadata" poster="assets/thor2-cart.jpg">
+                <source src="assets/thor2-cart.mp4" type="video/mp4" />
+              </video>
+              <div class="pub-media-inner">
+                <span class="pub-media-tag">Video</span>
+                <span class="pub-media-title">Thor2</span>
+              </div>
+            </a>
+            <div class="pub-body">
+              <h3 class="pub-title">Thor2: Force-Aware Humanoid Whole-Body Control from Aligned Motion–Force Priors</h3>
+              <p class="pub-authors">Gangyang Li; Weitao Zhang; Hongwu Wang; Hongzhe Shi; Chenhao Yu; Zhongyuan Wang; <strong>Shaqi Luo</strong>†</p>
+              <p class="pub-venue">Beijing Academy of Artificial Intelligence · 2026 · <strong>†Corresponding author</strong></p>
+              <p class="pub-note">Thor2 learns from human demonstrations that pair whole-body motion with forces measured at both hands. On a Unitree G1, the controller uses recent observations to adapt to loads and successfully pulled a cart carrying 40 kg in 14 of 15 trials.</p>
+              <div class="pub-links">
+                <a class="btn" href="https://baai-aether.github.io/Thor2/" target="_blank" rel="noopener">project</a>
+                <a class="btn" href="https://baai-aether.github.io/Thor2/assets/Thor2.pdf" target="_blank" rel="noopener">paper</a>
+                <a class="btn" href="https://baai-aether.github.io/Thor2/#hardware" target="_blank" rel="noopener">videos</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub" id="motion2force">
+            <a class="pub-media pub-media-video" href="https://baai-aether.github.io/motion2force/#experiments" target="_blank" rel="noopener" aria-label="Watch the motion2force hardware experiments">
+              <video class="pub-video" autoplay muted loop playsinline preload="metadata" poster="assets/motion2force-push.jpg">
+                <source src="assets/motion2force-push.mp4" type="video/mp4" />
+              </video>
+              <div class="pub-media-inner">
+                <span class="pub-media-tag">Video</span>
+                <span class="pub-media-title">motion2force</span>
+              </div>
+            </a>
+            <div class="pub-body">
+              <h3 class="pub-title">motion2force: Motion-Conditioned Interaction-Force Augmentation for Whole-Body Interaction</h3>
+              <p class="pub-authors">Anonymous Authors</p>
+              <p class="pub-venue">Under review at IEEE Robotics and Automation Letters · 2026</p>
+              <p class="pub-note">motion2force pairs each motion demonstration with a range of feasible forces at the robot’s hands. A 35 kg Unitree G1 trained on these examples pushed loads up to 130 kg and pulled loads up to 168 kg, using one policy per task.</p>
+              <div class="pub-links">
+                <a class="btn" href="https://baai-aether.github.io/motion2force/" target="_blank" rel="noopener">project</a>
+                <a class="btn" href="https://baai-aether.github.io/motion2force/assets/Motion2Force.pdf" target="_blank" rel="noopener">paper</a>
+                <a class="btn" href="https://baai-aether.github.io/motion2force/#experiments" target="_blank" rel="noopener">videos</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub" id="human2dex">
+            <a class="pub-media pub-media-video" href="https://zgates2.github.io/human2dex/" target="_blank" rel="noopener" aria-label="Human2Dex project page">
+              <video class="pub-video" autoplay muted loop playsinline preload="metadata" poster="assets/human2dex-bottle.jpg">
+                <source src="assets/human2dex-bottle.mp4" type="video/mp4" />
+              </video>
+              <div class="pub-media-inner">
+                <span class="pub-media-tag">Video</span>
+                <span class="pub-media-title">Human2Dex</span>
+              </div>
+            </a>
+            <div class="pub-body">
+              <h3 class="pub-title">Human2Dex: Dexterous Robot Learning from Wrist-Centric Human Demonstrations</h3>
+              <p class="pub-authors">Jiachen Zhang; Yuanyuan Li; <strong>Shaqi Luo</strong></p>
+              <p class="pub-venue">arXiv · 2026 · <strong>Corresponding author</strong></p>
+              <p class="pub-note">Human2Dex uses the same wrist-camera demonstrations to train separate manipulation policies for the Linker O6 and Wuji hands. Across six tasks, the two hands succeeded in 206 of 240 real-world trials (85.8%).</p>
+              <div class="pub-links">
+                <a class="btn" href="https://zgates2.github.io/human2dex/" target="_blank" rel="noopener">project</a>
+                <a class="btn" href="https://arxiv.org/abs/2610.13119" target="_blank" rel="noopener">arxiv</a>
+                <a class="btn" href="https://arxiv.org/pdf/2610.13119" target="_blank" rel="noopener">paper</a>
+                <a class="btn" href="https://zgates2.github.io/human2dex/#demonstrations" target="_blank" rel="noopener">videos</a>
+              </div>
+            </div>
+          </article>
+
           <article class="pub">
             <a class="pub-media pub-media-image" href="https://arxiv.org/abs/2607.06052" target="_blank" rel="noopener" aria-label="ThorArena paper on arXiv">
               <img class="pub-image" src="assets/thorarena-cover.png" alt="Overview of the ThorArena force-aware humanoid interaction benchmark" />
@@ -349,29 +437,6 @@
               <a class="btn" href="https://arxiv.org/abs/2607.06052" target="_blank" rel="noopener">arxiv</a>
               <a class="btn" href="https://doi.org/10.48550/arXiv.2607.06052" target="_blank" rel="noopener">doi</a>
               <a class="btn" href="https://arxiv.org/pdf/2607.06052" target="_blank" rel="noopener">paper</a>
-            </div>
-            </div>
-          </article>
-
-          <article class="pub">
-            <div class="pub-media pub-media-video" role="img" aria-label="THOR2 pre-release video">
-              <video class="pub-video" autoplay muted loop playsinline preload="metadata">
-                <source src="assets/thor2-cover.mov" />
-              </video>
-              <div class="pub-media-inner">
-                <span class="pub-media-tag">Video</span>
-                <span class="pub-media-title">THOR2</span>
-              </div>
-            </div>
-            <div class="pub-body">
-            <h3 class="pub-title">THOR2: General Motion Tracking for Humanoid Interactive Tasks</h3>
-            <p class="pub-authors">AETHER Team; <strong>Shaqi Luo</strong></p>
-            <p class="pub-venue">Pre-release preview · 2026 · arXiv coming soon</p>
-            <p class="pub-note">THOR2 is an upcoming general motion tracking model for humanoid robots, designed to help humanoids execute richer, more responsive motions for interactive, contact-rich tasks.</p>
-            <div class="pub-links">
-              <a class="btn" href="#" aria-disabled="true">project soon</a>
-              <a class="btn" href="#" aria-disabled="true">arxiv soon</a>
-              <a class="btn" href="#" aria-disabled="true">model soon</a>
             </div>
             </div>
           </article>
@@ -842,6 +907,70 @@
         </p>
         <div class="pub-list" style="display:none">
           <article class="pub">
+            <a class="pub-media pub-media-image" href="https://baai-aether.github.io/Thor2/" target="_blank" rel="noopener" aria-label="Thor2 project page">
+              <img class="pub-image" src="assets/thor2-cart.jpg" alt="Unitree G1 pulling a loaded cart" loading="lazy" />
+              <div class="pub-media-inner">
+                <span class="pub-media-tag">Project</span>
+                <span class="pub-media-title">Thor2</span>
+              </div>
+            </a>
+            <div class="pub-body">
+              <h3 class="pub-title">Thor2: Force-Aware Humanoid Whole-Body Control from Aligned Motion–Force Priors</h3>
+              <p class="pub-authors">Gangyang Li; Weitao Zhang; Hongwu Wang; Hongzhe Shi; Chenhao Yu; Zhongyuan Wang; <strong>Shaqi Luo</strong>†</p>
+              <p class="pub-venue">Beijing Academy of Artificial Intelligence · 2026 · <strong>†Corresponding author</strong></p>
+              <p class="pub-note">Thor2 learns from human demonstrations that pair whole-body motion with forces measured at both hands. On a Unitree G1, the controller uses recent observations to adapt to loads and successfully pulled a cart carrying 40 kg in 14 of 15 trials.</p>
+              <div class="pub-links">
+                <a class="btn" href="https://baai-aether.github.io/Thor2/" target="_blank" rel="noopener">project</a>
+                <a class="btn" href="https://baai-aether.github.io/Thor2/assets/Thor2.pdf" target="_blank" rel="noopener">paper</a>
+                <a class="btn" href="https://baai-aether.github.io/Thor2/#hardware" target="_blank" rel="noopener">videos</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub">
+            <a class="pub-media pub-media-image" href="https://baai-aether.github.io/motion2force/" target="_blank" rel="noopener" aria-label="motion2force project page">
+              <img class="pub-image" src="assets/motion2force-push.jpg" alt="Unitree G1 pushing a loaded support rig" loading="lazy" />
+              <div class="pub-media-inner">
+                <span class="pub-media-tag">Project</span>
+                <span class="pub-media-title">motion2force</span>
+              </div>
+            </a>
+            <div class="pub-body">
+              <h3 class="pub-title">motion2force: Motion-Conditioned Interaction-Force Augmentation for Whole-Body Interaction</h3>
+              <p class="pub-authors">Anonymous Authors</p>
+              <p class="pub-venue">Under review at IEEE Robotics and Automation Letters · 2026</p>
+              <p class="pub-note">motion2force pairs each motion demonstration with a range of feasible forces at the robot’s hands. A 35 kg Unitree G1 trained on these examples pushed loads up to 130 kg and pulled loads up to 168 kg, using one policy per task.</p>
+              <div class="pub-links">
+                <a class="btn" href="https://baai-aether.github.io/motion2force/" target="_blank" rel="noopener">project</a>
+                <a class="btn" href="https://baai-aether.github.io/motion2force/assets/Motion2Force.pdf" target="_blank" rel="noopener">paper</a>
+                <a class="btn" href="https://baai-aether.github.io/motion2force/#experiments" target="_blank" rel="noopener">videos</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub">
+            <a class="pub-media pub-media-image" href="https://zgates2.github.io/human2dex/" target="_blank" rel="noopener" aria-label="Human2Dex project page">
+              <img class="pub-image" src="assets/human2dex-bottle.jpg" alt="Linker O6 manipulating a bottle" loading="lazy" />
+              <div class="pub-media-inner">
+                <span class="pub-media-tag">Project</span>
+                <span class="pub-media-title">Human2Dex</span>
+              </div>
+            </a>
+            <div class="pub-body">
+              <h3 class="pub-title">Human2Dex: Dexterous Robot Learning from Wrist-Centric Human Demonstrations</h3>
+              <p class="pub-authors">Jiachen Zhang; Yuanyuan Li; <strong>Shaqi Luo</strong></p>
+              <p class="pub-venue">arXiv · 2026 · <strong>Corresponding author</strong></p>
+              <p class="pub-note">Human2Dex uses the same wrist-camera demonstrations to train separate manipulation policies for the Linker O6 and Wuji hands. Across six tasks, the two hands succeeded in 206 of 240 real-world trials (85.8%).</p>
+              <div class="pub-links">
+                <a class="btn" href="https://zgates2.github.io/human2dex/" target="_blank" rel="noopener">project</a>
+                <a class="btn" href="https://arxiv.org/abs/2610.13119" target="_blank" rel="noopener">arxiv</a>
+                <a class="btn" href="https://arxiv.org/pdf/2610.13119" target="_blank" rel="noopener">paper</a>
+                <a class="btn" href="https://zgates2.github.io/human2dex/#demonstrations" target="_blank" rel="noopener">videos</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub">
             <a class="pub-media pub-media-image" href="https://arxiv.org/abs/2607.06052" target="_blank" rel="noopener" aria-label="ThorArena paper on arXiv">
               <img class="pub-image" src="assets/thorarena-cover.png" alt="Overview of the ThorArena force-aware humanoid interaction benchmark" />
               <div class="pub-media-inner">
@@ -1179,6 +1308,9 @@
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.getElementById("opening-film").play().catch(() => {});
+    }
   </script>
 </body>
 </html>
