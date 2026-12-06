@@ -1076,6 +1076,17 @@ h2 {
   grid-template-columns: 1fr;
 }
 
+@media (min-width: 641px) {
+  /* Extra link badges must not displace the paper details from the first row. */
+  .pub > .pub-preview {
+    grid-area: 1 / 1;
+  }
+
+  .pub > .pub-preview ~ .pub-body {
+    grid-area: 1 / 2;
+  }
+}
+
 .pub-body {
   min-width: 0;
 }
