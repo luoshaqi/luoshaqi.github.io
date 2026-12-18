@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261218" />
+  <link rel="stylesheet" href="styles.css?v=20261218-channels" />
 </head>
 <body>
   <!-- Remove class site-header--no-hero-bg to show header panorama again -->
@@ -1393,20 +1393,66 @@
               <div class="wechat-hint">扫一扫上面的二维码图片，加我为朋友。</div>
             </div>
           </li>
-          <li>
-            <span>Xiaohongshu</span>
-            <div class="xiaohongshu-contact">
-              <img class="xiaohongshu-qr" src="assets/xiaohongshu-qr.jpg" alt="Xiaohongshu QR code for Shaqi Luo" loading="lazy" decoding="async" />
-              <div class="xiaohongshu-hint">
-                <strong>罗莎祁</strong><br />
-                小红书号：5369333900<br />
-                扫描二维码，在小红书找到我。
-              </div>
-            </div>
-          </li>
-          <li><span>Google Scholar</span><a href="https://scholar.google.com/citations?user=pzZN6xsAAAAJ&hl=zh-CN" target="_blank" rel="noopener">scholar profile</a></li>
-          <li><span>GitHub</span><a href="https://github.com/luoshaqi" target="_blank" rel="noopener">github.com/luoshaqi</a></li>
+          <li><span>Google Scholar</span><a href="https://scholar.google.com/citations?user=pzZN6xsAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">scholar profile</a></li>
+          <li><span>GitHub</span><a href="https://github.com/luoshaqi" target="_blank" rel="noopener noreferrer">github.com/luoshaqi</a></li>
         </ul>
+
+        <section id="social" aria-labelledby="social-heading">
+          <h3 id="social-heading">Social Media</h3>
+          <ul class="social-list">
+            <li>
+              <a href="https://www.xiaohongshu.com/user/profile/6305a03e000000001200fa0a" target="_blank" rel="noopener noreferrer">
+                <img src="assets/social/xiaohongshu.svg" alt="" width="26" height="26">
+                <span>Xiaohongshu<small>5369333900</small></span>
+              </a>
+              <button type="button" aria-label="Xiaohongshu QR code" aria-expanded="false" aria-controls="social-code" data-qr="assets/social/xiaohongshu.png"></button>
+            </li>
+            <li id="wechat-channels">
+              <button type="button" class="channel-profile" aria-label="WeChat Channels QR code for Shaqi Luo" aria-expanded="false" aria-controls="social-code" data-qr="assets/social/wechat-channels.jpg" data-caption="使用微信扫码关注罗莎祁的视频号">
+                <span>WeChat Channels<small lang="zh-CN">罗莎祁 · 微信视频号</small></span>
+              </button>
+            </li>
+            <li>
+              <a href="https://www.douyin.com/user/MS4wLjABAAAAnBt6tXNYmTxAVuySY1bZBLVEXaJUR4zInI2L7cNjXH8y2QuLUHPNa6ToswvDqAof" target="_blank" rel="noopener noreferrer">
+                <img src="assets/social/douyin.svg" alt="" width="26" height="26">
+                <span>Douyin<small>75977128300</small></span>
+              </a>
+              <button type="button" aria-label="Douyin QR code" aria-expanded="false" aria-controls="social-code" data-qr="assets/social/douyin.png"></button>
+            </li>
+            <li>
+              <a href="https://space.bilibili.com/225137542/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/social/bilibili.svg" alt="" width="26" height="26">
+                <span>Bilibili<small>UID 225137542</small></span>
+              </a>
+              <button type="button" aria-label="Bilibili QR code" aria-expanded="false" aria-controls="social-code" data-qr="assets/social/bilibili.png"></button>
+            </li>
+            <li>
+              <a href="https://www.youtube.com/@luoshaqi" target="_blank" rel="noopener noreferrer">
+                <img src="assets/social/youtube.svg" alt="" width="26" height="26">
+                <span>YouTube<small>@luoshaqi</small></span>
+              </a>
+              <button type="button" aria-label="YouTube QR code" aria-expanded="false" aria-controls="social-code" data-qr="assets/social/youtube.png"></button>
+            </li>
+            <li>
+              <a href="https://x.com/luoshaqi" target="_blank" rel="noopener noreferrer">
+                <img src="assets/social/x.svg" alt="" width="26" height="26">
+                <span>X<small>@luoshaqi</small></span>
+              </a>
+              <button type="button" aria-label="X QR code" aria-expanded="false" aria-controls="social-code" data-qr="assets/social/x.png"></button>
+            </li>
+            <li>
+              <a href="https://weibo.com/u/2958316671" target="_blank" rel="noopener noreferrer">
+                <img src="assets/social/weibo.svg" alt="" width="26" height="26">
+                <span>Weibo<small>UID 2958316671</small></span>
+              </a>
+              <button type="button" aria-label="Weibo QR code" aria-expanded="false" aria-controls="social-code" data-qr="assets/social/weibo.png"></button>
+            </li>
+          </ul>
+          <div id="social-code" hidden>
+            <img width="212" height="212" alt="">
+            <strong></strong>
+          </div>
+        </section>
       </div>
     </section>
   </main>
@@ -1419,6 +1465,67 @@
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+    const socialCode = document.getElementById("social-code");
+    const codeImage = socialCode.querySelector("img");
+    let activeButton = null;
+    let pinned = false;
+
+    function hideCode() {
+      activeButton?.setAttribute("aria-expanded", "false");
+      activeButton = null;
+      pinned = false;
+      socialCode.hidden = true;
+    }
+
+    function showCode(button, pin) {
+      if (button !== activeButton) {
+        hideCode();
+        activeButton = button;
+        const item = button.parentElement;
+        const name = button.dataset.caption || item.querySelector("span").firstChild.textContent;
+        codeImage.src = button.dataset.qr;
+        codeImage.alt = button.getAttribute("aria-label");
+        socialCode.querySelector("strong").textContent = name;
+        item.append(socialCode);
+        button.setAttribute("aria-expanded", "true");
+        socialCode.hidden = false;
+      }
+      pinned = pin;
+      const rect = button.parentElement.getBoundingClientRect();
+      const below = innerHeight - rect.bottom;
+      // Keep hover previews in view without scrolling the button away from the pointer.
+      codeImage.style.maxHeight = "";
+      if (!pin) {
+        const frame = socialCode.offsetHeight - codeImage.offsetHeight;
+        const room = Math.max(rect.top, below) - frame - 12;
+        if (room < codeImage.offsetHeight) codeImage.style.maxHeight = Math.max(120, room) + "px";
+      }
+      socialCode.classList.toggle("below", rect.top < socialCode.offsetHeight + 12 && below > rect.top);
+      if (pin) socialCode.scrollIntoView({ block: "nearest" });
+    }
+
+    document.querySelectorAll(".social-list button").forEach(button => {
+      button.addEventListener("pointerenter", event => {
+        if (event.pointerType === "mouse" && !pinned) showCode(button, false);
+      });
+      button.parentElement.addEventListener("pointerleave", () => {
+        if (button === activeButton && !pinned) hideCode();
+      });
+      button.addEventListener("click", () => {
+        if (button === activeButton && pinned) hideCode();
+        else showCode(button, true);
+      });
+    });
+    document.addEventListener("click", event => {
+      if (!activeButton?.contains(event.target) && !socialCode.contains(event.target)) hideCode();
+    });
+    document.addEventListener("focusin", event => {
+      if (activeButton && event.target !== activeButton) hideCode();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") hideCode();
+    });
+
     const film = document.getElementById("wbi-film");
     document.querySelectorAll(".wbi-chapter button").forEach(button => {
       button.addEventListener("click", () => {

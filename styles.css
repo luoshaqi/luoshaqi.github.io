@@ -1354,8 +1354,7 @@ h2 {
   color: var(--muted);
 }
 
-.wechat-contact,
-.xiaohongshu-contact {
+.wechat-contact {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -1376,23 +1375,147 @@ h2 {
   max-width: 420px;
 }
 
-.xiaohongshu-qr {
-  width: 220px;
-  height: auto;
-  display: block;
-  border-radius: 14px;
+#social {
+  margin-top: 32px;
+}
+
+#social-heading {
+  margin: 0 0 14px;
+  letter-spacing: 0;
+}
+
+.social-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.social-list li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-right: 6px;
   border: 1px solid var(--line);
-  background: #fff;
+  border-radius: 8px;
+  background: var(--surface);
 }
 
-.xiaohongshu-hint {
-  color: var(--muted);
-  max-width: 420px;
-  line-height: 1.65;
+@media (min-width: 784px) {
+  .social-list { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .social-list li { grid-column: span 2; }
+  .social-list li:nth-child(-n + 4) { grid-column: span 3; }
 }
 
-.xiaohongshu-hint strong {
+.social-list a,
+.social-list .channel-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  padding: 13px 0 13px 14px;
+  font: inherit;
   color: var(--text);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.social-list a:hover,
+.channel-profile:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.social-list small {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.social-list button {
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.social-list button:not(.channel-profile),
+.channel-profile::after {
+  content: "";
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  background: url("assets/social/qr.svg") center / 19px no-repeat;
+}
+
+#wechat-channels {
+  padding-right: 0;
+}
+
+.social-list .channel-profile {
+  padding: 10px 6px 10px 14px;
+  text-align: left;
+}
+
+.channel-profile::before {
+  content: "";
+  flex: 0 0 26px;
+  height: 26px;
+  /* Reuse the orange Channels badge on the supplied 816 x 960 card. */
+  background: url("assets/social/wechat-channels.jpg") 76.6% 75.9% / 850% auto no-repeat;
+  border-radius: 50%;
+}
+
+.channel-profile::after {
+  margin-left: auto;
+}
+
+.social-list button:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  background-color: var(--accent-soft);
+}
+
+#social-code {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 100%;
+  width: min(100%, 238px);
+  padding: 10px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(18, 29, 55, 0.16);
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+#social-code.below {
+  bottom: auto;
+  top: 100%;
+}
+
+#social-code img {
+  display: block;
+  width: 100%;
+  height: min(36vh, 216px);
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+#wechat-channels #social-code {
+  width: min(380px, calc(100vw - 42px));
+}
+
+#wechat-channels #social-code img {
+  height: auto;
+  aspect-ratio: 17 / 20;
+  max-height: 55vh;
+  image-rendering: auto;
 }
 
 .site-footer {
