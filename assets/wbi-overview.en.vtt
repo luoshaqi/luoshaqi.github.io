@@ -1,0 +1,175 @@
+WEBVTT
+
+00:00.178 --> 00:03.298
+How can a robot this small
+pull a truck this big?
+
+00:03.340 --> 00:05.880
+At BAAI REAL Open Day,
+
+00:05.892 --> 00:09.110
+three simulated robots
+used the same algorithm
+
+00:09.122 --> 00:11.778
+to push and pull these letters into place.
+
+00:11.887 --> 00:13.767
+Humanoids can roll, dance,
+
+00:13.779 --> 00:16.052
+shoot hoops, even land a backflip.
+
+00:16.094 --> 00:18.278
+But how do they know
+how much force to use?
+
+00:18.371 --> 00:22.541
+At BAAI, we tackle this
+challenge in physical AI
+
+00:22.553 --> 00:25.438
+through data, models, and evaluation.
+
+00:25.540 --> 00:26.916
+Take this fire door.
+
+00:26.958 --> 00:29.306
+On the right, it swings shut again.
+
+00:29.348 --> 00:32.366
+On the left, Thor keeps it
+open while stepping back.
+
+00:32.433 --> 00:33.639
+Think of tug-of-war.
+
+00:33.681 --> 00:34.891
+The harder the pull,
+
+00:34.903 --> 00:37.344
+the farther you lean
+back to use your body weight.
+
+00:37.491 --> 00:41.101
+We trained Thor to shift
+its weight as the pull changes.
+
+00:41.143 --> 00:45.011
+Average peak pulling
+force rose by about 60%.
+
+00:45.135 --> 00:48.265
+Team Thor placed second
+in lightweight tug-of-war
+
+00:48.277 --> 00:50.950
+at the World Humanoid Robot Games.
+
+00:50.992 --> 00:54.411
+It also set a Guinness World
+Record for pulling a car.
+
+00:54.440 --> 00:57.024
+Watch Thor press an eraser
+against the whiteboard,
+
+00:57.036 --> 00:59.378
+then steer a wheelchair around a turn.
+
+00:59.523 --> 01:03.044
+Thor2 controls the entire
+body with one policy.
+
+01:03.129 --> 01:06.514
+In 15 trials each, SONIC succeeded twice.
+
+01:06.556 --> 01:09.078
+Thor2 succeeded 14 times.
+
+01:09.107 --> 01:10.338
+Watch these hands.
+
+01:10.380 --> 01:13.511
+Can you tell how hard they're
+pulling from motion alone?
+
+01:13.540 --> 01:15.452
+We recorded body motion
+
+01:15.464 --> 01:17.645
+and the forces on both hands in sync.
+
+01:17.674 --> 01:20.478
+We trained Thor2 on
+those paired recordings.
+
+01:20.507 --> 01:22.911
+What about existing motion capture data?
+
+01:22.940 --> 01:26.895
+Motion2Force finds multiple
+physically plausible force profiles
+
+01:26.907 --> 01:28.578
+for a single motion.
+
+01:28.607 --> 01:31.578
+That lets us scale up motion
+and force data together.
+
+01:31.607 --> 01:35.812
+Here's the G1 pushing,
+pulling, carrying, and lifting.
+
+01:35.841 --> 01:39.078
+It can even hold its own
+against an adult in tug-of-war.
+
+01:39.167 --> 01:41.397
+How do we compare these skills fairly?
+
+01:41.439 --> 01:44.409
+WBI-Arena tests System 0,
+
+01:44.421 --> 01:45.537
+the whole-body controller,
+
+01:45.579 --> 01:47.597
+System 1, the high-level policy,
+
+01:47.639 --> 01:50.045
+and how they work
+together from end to end.
+
+01:50.074 --> 01:53.445
+Four tasks, each with three
+difficulty levels.
+
+01:53.474 --> 01:56.481
+We ran over 10,000 closed-loop simulations
+
+01:56.493 --> 01:58.316
+with seven high-level models.
+
+01:58.358 --> 02:01.883
+Take the same policy
+and change just the controller.
+
+02:01.925 --> 02:03.035
+Both moved the cart,
+
+02:03.047 --> 02:05.832
+but only Thor2 pushed it a full meter.
+
+02:05.874 --> 02:08.632
+We want embodied AI that can think
+
+02:08.644 --> 02:11.345
+and apply force as naturally as we do.
+
+02:11.512 --> 02:14.225
+That's what we're exploring at BAAI.
+
+02:14.267 --> 02:16.667
+Whole-body interaction intelligence.

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261206-2" />
+  <link rel="stylesheet" href="styles.css?v=20261218" />
 </head>
 <body>
   <!-- Remove class site-header--no-hero-bg to show header panorama again -->
@@ -21,6 +21,7 @@
         </div>
         <nav class="nav" aria-label="Primary">
           <a href="#home">Home</a>
+          <a href="#wbi">WBI²</a>
           <a href="#news">News</a>
           <a href="#selected">Selected</a>
           <a href="#engineering">Robotic Systems</a>
@@ -66,6 +67,40 @@
   </header>
 
   <main>
+    <section id="wbi" class="section wbi" aria-labelledby="wbi-heading">
+      <div class="container">
+        <h2 id="wbi-heading">Whole-Body Interaction Intelligence <span>(WBI²)</span></h2>
+        <div class="wbi-layout">
+          <video id="wbi-film" width="1280" height="720" controls playsinline preload="metadata"
+                 poster="assets/wbi-overview.jpg" aria-label="Whole-Body Interaction Intelligence at BAAI, 2 minutes 19 seconds">
+            <source src="assets/wbi-overview.mp4" type="video/mp4">
+            <track kind="subtitles" srclang="en" label="English" src="assets/wbi-overview.en.vtt" default>
+            <track kind="subtitles" srclang="zh-Hans" label="简体中文" src="assets/wbi-overview.zh.vtt">
+            <a href="assets/wbi-overview.mp4">Watch the WBI² overview</a>
+          </video>
+          <div class="wbi-copy">
+            <p class="wbi-lead">We want embodied AI that can think and apply force as naturally as we do.</p>
+            <p>At BAAI, we study how humanoids coordinate their whole body to pull a truck, steer a wheelchair, or hold open a heavy fire door.</p>
+            <div class="wbi-chapter">
+              <h3>Models <a href="#thor">Thor</a> &amp; <a href="#thor2">Thor2</a></h3>
+              <button type="button" data-start="25.54" aria-controls="wbi-film" aria-label="Play Models at 0:25">0:25</button>
+              <p>Our controllers adapt the robot’s posture and motion as external forces change.</p>
+            </div>
+            <div class="wbi-chapter">
+              <h3>Data <a href="#motion2force">Motion2Force</a></h3>
+              <button type="button" data-start="80.5" aria-controls="wbi-film" aria-label="Play Data at 1:20">1:20</button>
+              <p>We pair each recorded motion with several physically plausible force profiles to expand training data.</p>
+            </div>
+            <div class="wbi-chapter">
+              <h3>Evaluation <a href="#wbi-arena">WBI-Arena</a></h3>
+              <button type="button" data-start="99.17" aria-controls="wbi-film" aria-label="Play Evaluation at 1:39">1:39</button>
+              <p>We test the whole-body controller (System 0) and high-level policy (System 1) separately and together.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="news" class="section alt">
       <div class="container">
         <h2>News</h2>
@@ -426,7 +461,7 @@
             </div>
           </article>
 
-          <article class="pub">
+          <article class="pub" id="wbi-arena">
             <div class="pub-preview">
               <a class="pub-media pub-media-image" href="https://baai-aether.github.io/WBI-Arena/" target="_blank" rel="noopener" aria-label="WBI-Arena project page">
                 <img class="pub-image" src="assets/wbi-arena-cover.webp" alt="WBI-Arena framework for force replay and closed-loop evaluation" />
@@ -501,7 +536,7 @@
             </div>
           </article>
 
-          <article class="pub">
+          <article class="pub" id="thor">
             <div class="pub-preview">
               <a class="pub-media pub-media-video" href="https://baai-aether.github.io/baai-thor/" target="_blank" rel="noopener" aria-label="Thor project page">
                 <video class="pub-video" autoplay muted loop playsinline preload="metadata">
@@ -1384,6 +1419,16 @@
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+    const film = document.getElementById("wbi-film");
+    document.querySelectorAll(".wbi-chapter button").forEach(button => {
+      button.addEventListener("click", () => {
+        film.play().catch(() => film.focus());
+        const seek = () => { film.currentTime = Number(button.dataset.start); };
+        if (film.readyState >= HTMLMediaElement.HAVE_METADATA) seek();
+        else film.addEventListener("loadedmetadata", seek, { once: true });
+        film.scrollIntoView({ block: "nearest" });
+      });
+    });
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.getElementById("opening-film").play().catch(() => {});
     }
