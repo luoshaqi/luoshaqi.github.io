@@ -315,56 +315,28 @@ h1 span {
   align-items: center;
 }
 
-#wbi-film {
-  position: relative;
+.wbi-media {
   min-width: 0;
+}
+
+#wbi-film {
+  display: block;
+  width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   border-radius: 14px;
   background: #09191d;
 }
 
-#wbi-film iframe,
-.wbi-cover,
-#wbi-film img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  border: 0;
-  border-radius: inherit;
-}
-
-.wbi-cover {
-  padding: 0;
-  font: inherit;
-  cursor: pointer;
-}
-
-.wbi-cover::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: clamp(48px, 10%, 68px);
-  aspect-ratio: 1;
-  background: url("assets/social/youtube.svg") center / contain no-repeat,
-              linear-gradient(white, white) center / 40% 40% no-repeat;
-  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 30%));
-}
-
-#wbi-film span {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  padding: 4px 9px;
-  border-radius: 6px;
-  color: white;
-  background: rgb(9 25 29 / 88%);
-  font-size: clamp(0.72rem, 1.2vw, 0.88rem);
+#wbi-youtube {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin: 6px auto 0;
+  padding: 7px 12px;
+  font-size: 0.92rem;
   font-weight: 600;
-}
-
-.wbi-cover:is(:hover, :focus-visible) span {
-  text-decoration: underline;
 }
 
 .wbi-copy {
