@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261219-native" />
+  <link rel="stylesheet" href="styles.css?v=20261219-bilingual" />
 </head>
 <body>
   <!-- Remove class site-header--no-hero-bg to show header panorama again -->
@@ -69,16 +69,22 @@
   <main>
     <section id="wbi" class="section wbi" aria-labelledby="wbi-heading">
       <div class="container">
-        <h2 id="wbi-heading">Whole-Body Interaction Intelligence <span>(WBI²)</span></h2>
-        <div class="wbi-layout">
+        <div class="wbi-heading-row">
+          <h2 id="wbi-heading"><span id="wbi-title">Whole-Body Interaction Intelligence</span> <span class="wbi-mark">(WBI²)</span></h2>
+          <div class="wbi-languages" role="group" aria-label="WBI² video and overview language">
+            <button type="button" lang="en" aria-pressed="true" aria-controls="wbi-en">English</button>
+            <button type="button" lang="zh-Hans" aria-pressed="false" aria-controls="wbi-zh">中文</button>
+          </div>
+        </div>
+        <div class="wbi-layout" id="wbi-en" lang="en" data-duration="139">
           <div class="wbi-media">
-            <video id="wbi-film" width="1280" height="720" controls playsinline preload="metadata"
+            <video id="wbi-film" width="1280" height="720" controls playsinline preload="none"
                    poster="assets/wbi-overview.jpg" aria-label="How Humanoid Robots Learn to Apply Force">
               <source src="assets/wbi-overview.mp4?v=12" type="video/mp4">
               <track kind="subtitles" srclang="en" label="English" src="assets/wbi-overview.en.vtt" default>
               <track kind="subtitles" srclang="zh-Hans" label="简体中文" src="assets/wbi-overview.zh.vtt">
             </video>
-            <a id="wbi-youtube" href="https://youtu.be/zooxOstu3Ro" target="_blank" rel="noopener noreferrer">
+            <a class="wbi-youtube" href="https://youtu.be/zooxOstu3Ro" target="_blank" rel="noopener noreferrer">
               <img src="assets/social/youtube.svg" width="20" height="20" alt="">
               Watch on YouTube
             </a>
@@ -100,6 +106,39 @@
               <h3>Evaluation <a href="#wbi-arena">WBI-Arena</a></h3>
               <button type="button" class="wbi-time" data-start="99" aria-controls="wbi-film" aria-label="Play Evaluation at 1:39">1:39</button>
               <p>We test the whole-body controller (System 0) and high-level policy (System 1) separately and together.</p>
+            </div>
+          </div>
+        </div>
+        <div class="wbi-layout" id="wbi-zh" lang="zh-Hans" data-duration="135" hidden>
+          <div class="wbi-media">
+            <video id="wbi-film-zh" width="1280" height="720" controls playsinline preload="none"
+                   poster="assets/wbi-overview-zh.jpg" aria-label="智源如何让人形机器人学会发力">
+              <source src="assets/wbi-overview-zh.mp4" type="video/mp4">
+              <track kind="subtitles" srclang="zh-Hans" label="简体中文" src="assets/wbi-overview-zh.zh.vtt" default>
+              <track kind="subtitles" srclang="en" label="English" src="assets/wbi-overview-zh.en.vtt">
+            </video>
+            <a class="wbi-youtube" href="https://www.youtube.com/watch?v=oALStI51DdQ&amp;feature=youtu.be" target="_blank" rel="noopener noreferrer">
+              <img src="assets/social/youtube.svg" width="20" height="20" alt="">
+              在 YouTube 上观看
+            </a>
+          </div>
+          <div class="wbi-copy">
+            <p class="wbi-lead">我们期待的具身智能，不仅聪明，还得像人一样发力。</p>
+            <p>从拉动卡车、搬运重物，到推轮椅、开消防门，人形机器人该如何协调全身、控制力度？我们在智源研究院从三个方向探索这个问题。</p>
+            <div class="wbi-chapter">
+              <h3>模型 <a href="#thor">Thor</a> 与 <a href="#thor2">Thor2</a></h3>
+              <button type="button" class="wbi-time" data-start="27" aria-controls="wbi-film-zh" aria-label="从 0:27 播放模型部分">0:27</button>
+              <p>拔河时，拉力越大，人就越往后倾。我们让机器人也能随拉力调整重心，借助自身体重发力。</p>
+            </div>
+            <div class="wbi-chapter">
+              <h3>数据 <a href="#motion2force">Motion2Force</a></h3>
+              <button type="button" class="wbi-time" data-start="77" aria-controls="wbi-film-zh" aria-label="从 1:17 播放数据部分">1:17</button>
+              <p>从一段动捕记录推算出多条符合物理规律的受力轨迹，让机器人学习在不同负载下如何发力。</p>
+            </div>
+            <div class="wbi-chapter">
+              <h3>评测 <a href="#wbi-arena">WBI-Arena</a></h3>
+              <button type="button" class="wbi-time" data-start="99" aria-controls="wbi-film-zh" aria-label="从 1:39 播放评测部分">1:39</button>
+              <p>分别评测全身控制器（System 0）和高层模型（System 1），再检验两者协作时的端到端表现。</p>
             </div>
           </div>
         </div>
@@ -1527,22 +1566,70 @@
       if (event.key === "Escape") hideCode();
     });
 
-    const film = document.getElementById("wbi-film");
-    document.querySelectorAll(".wbi-time").forEach(button => {
+    const languageButtons = document.querySelectorAll(".wbi-languages button");
+    const wbiHeading = document.getElementById("wbi-heading");
+    const wbiTitle = document.getElementById("wbi-title");
+    const englishTitle = wbiTitle.textContent;
+    let activeOverview = document.getElementById("wbi-en");
+
+    function chapterTimes(panel) {
+      const starts = Array.from(panel.querySelectorAll(".wbi-time"), button => Number(button.dataset.start));
+      return [0, ...starts, Number(panel.dataset.duration)];
+    }
+
+    // The two edits differ in length. Match progress within the current chapter.
+    function switchOverview(panel) {
+      if (panel === activeOverview) return;
+      const current = activeOverview.querySelector("video");
+      const next = panel.querySelector("video");
+      const resume = !current.paused && !current.ended;
+      const time = current.ended ? 0 : current.currentTime;
+      const from = chapterTimes(activeOverview);
+      const to = chapterTimes(panel);
+      const end = from.findIndex(t => t > time);
+      const fraction = end > 0 ? (time - from[end - 1]) / (from[end] - from[end - 1]) : 0;
+      current.pause();
+      activeOverview.hidden = true;
+      activeOverview = panel;
+      panel.hidden = false;
+      wbiHeading.lang = panel.lang;
+      wbiTitle.textContent = panel.lang === "en" ? englishTitle : "全身力交互智能";
+      languageButtons.forEach(button => button.setAttribute("aria-pressed", button.lang === panel.lang));
+      next.currentTime = end > 0 ? to[end - 1] + fraction * (to[end] - to[end - 1]) : 0;
+      if (resume) next.play().catch(() => next.focus());
+    }
+
+    languageButtons.forEach(button => {
       button.addEventListener("click", () => {
-        film.currentTime = Number(button.dataset.start);
-        film.play().catch(() => film.focus());
-        film.scrollIntoView({ block: "nearest" });
+        switchOverview(document.getElementById(button.getAttribute("aria-controls")));
+        const url = new URL(location.href);
+        if (button.lang === "en") url.searchParams.delete("wbi");
+        else url.searchParams.set("wbi", "zh");
+        history.replaceState(history.state, "", url);
       });
     });
+    if (new URLSearchParams(location.search).get("wbi") === "zh") {
+      switchOverview(document.getElementById("wbi-zh"));
+    }
 
-    document.getElementById("wbi-youtube").addEventListener("click", event => {
-      film.pause();
-      const url = new URL(event.currentTarget.href);
-      const seconds = Math.floor(film.currentTime);
-      if (seconds && !film.ended) url.searchParams.set("t", seconds);
-      else url.searchParams.delete("t");
-      event.currentTarget.href = url.href;
+    document.querySelectorAll(".wbi-layout").forEach(panel => {
+      const film = panel.querySelector("video");
+      panel.querySelectorAll(".wbi-time").forEach(button => {
+        button.addEventListener("click", () => {
+          film.currentTime = Number(button.dataset.start);
+          film.play().catch(() => film.focus());
+          film.scrollIntoView({ block: "nearest" });
+        });
+      });
+      const youtube = panel.querySelector(".wbi-youtube");
+      const videoUrl = youtube.href;
+      youtube.addEventListener("click", () => {
+        film.pause();
+        const url = new URL(videoUrl);
+        const seconds = Math.floor(film.currentTime);
+        if (seconds && !film.ended) url.searchParams.set("t", seconds);
+        youtube.href = url.href;
+      });
     });
 
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
