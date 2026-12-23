@@ -1466,9 +1466,7 @@ h2 {
 }
 
 @media (min-width: 784px) {
-  .social-list { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .social-list li { grid-column: span 2; }
-  .social-list li:nth-child(-n + 4) { grid-column: span 3; }
+  .social-list { grid-template-columns: 1fr 1.2fr 1fr; }
 }
 
 .social-list a,
